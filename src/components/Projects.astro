@@ -1,0 +1,183 @@
+---
+export interface Props {
+  lang?: 'en' | 'tr';
+  projects: any[];
+}
+const { lang = 'en', projects } = Astro.props;
+
+const t = {
+  en: { label: '01 / WORK', title: 'Projects', github: 'GitHub', demo: 'Demo' },
+  tr: { label: '01 / PROJELER', title: 'Projeler', github: 'GitHub', demo: 'Demo' },
+};
+const tx = t[lang];
+---
+
+<section class="projects-section" id="work">
+  <div class="container">
+    <div class="section-label">{tx.label}</div>
+    <h2 class="section-title display">{tx.title}</h2>
+
+    <div class="projects-grid">
+      {projects.map((p, i) => (
+        <article class="project-card" style={`animation-delay: ${i * 0.08}s`}>
+          <div class="card-inner">
+            <div class="card-top">
+              <span class="card-num mono">0{i + 1}</span>
+              <div class="card-links">
+                {p.github && (
+                  <a href={p.github} target="_blank" rel="noopener" class="card-link mono">
+                    GitHub →
+                  </a>
+                )}
+                {p.demo && (
+                  <a href={p.demo} target="_blank" rel="noopener" class="card-link mono">
+                    Demo →
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <h3 class="card-title display">{p.title}</h3>
+            <p class="card-desc mono">{p.description}</p>
+
+            <div class="card-tags">
+              {p.tags?.map((tag: string) => (
+                <span class="tag">{tag}</span>
+              ))}
+            </div>
+
+            {p.highlight && (
+              <div class="card-highlight mono">{p.highlight}</div>
+            )}
+          </div>
+          <div class="card-accent"></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.projects-section {
+  padding: 100px 0;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--muted-2);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: var(--border);
+}
+.section-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.05;
+  margin-bottom: 48px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.project-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.2s;
+  animation: fadeUp 0.5s ease both;
+}
+.project-card:hover {
+  border-color: var(--border-2);
+  transform: translateY(-2px);
+}
+.project-card:hover .card-accent {
+  opacity: 1;
+  height: 2px;
+}
+
+.card-inner { padding: 24px; }
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.card-num {
+  font-size: 0.65rem;
+  color: var(--cyan);
+  letter-spacing: 0.1em;
+}
+.card-links { display: flex; gap: 12px; }
+.card-link {
+  font-size: 0.65rem;
+  color: var(--muted-3);
+  letter-spacing: 0.06em;
+  transition: color 0.2s;
+}
+.card-link:hover { color: var(--cyan); }
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+.card-desc {
+  font-size: 0.7rem;
+  color: var(--muted-3);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+.card-highlight {
+  font-size: 0.65rem;
+  color: var(--cyan);
+  border: 0.5px solid var(--border-2);
+  border-radius: 4px;
+  padding: 6px 10px;
+  letter-spacing: 0.06em;
+  margin-top: 8px;
+}
+
+.card-accent {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 0px;
+  background: linear-gradient(90deg, var(--cyan), var(--cyan-pale));
+  opacity: 0;
+  transition: height 0.3s, opacity 0.3s;
+}
+
+@media (max-width: 768px) {
+  .projects-section { padding: 60px 0; }
+  .container { padding: 0 24px; }
+  .projects-grid { grid-template-columns: 1fr; }
+}
+</style>

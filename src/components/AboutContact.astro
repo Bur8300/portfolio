@@ -1,0 +1,215 @@
+---
+export interface Props {
+  lang?: 'en' | 'tr';
+}
+const { lang = 'en' } = Astro.props;
+
+const t = {
+  en: {
+    label: '03 / ABOUT',
+    title: 'About Me',
+    bio1: "I'm a third-year AI & Data Engineering student at Istanbul Technical University, working at the intersection of machine learning, data systems, and cultural AI.",
+    bio2: "From training graph neural networks on board games to fine-tuning diffusion models on Ottoman miniature paintings — I build systems that push the boundaries of what's expected.",
+    bio3: "When I'm not coding, I'm writing for my blog, building my R2-D2 desktop companion, or thinking about the next hackathon.",
+    skills: 'Skills & Tools',
+    contact_label: '04 / CONTACT',
+    contact_title: "Let's work together",
+    contact_desc: "Open to internships, research collaborations, and interesting projects. Reach out anytime.",
+    mail_btn: 'Send a message',
+  },
+  tr: {
+    label: '03 / HAKKIMDA',
+    title: 'Hakkımda',
+    bio1: "İstanbul Teknik Üniversitesi'nde üçüncü sınıf Yapay Zeka ve Veri Mühendisliği öğrencisiyim; makine öğrenmesi, veri sistemleri ve kültürel YZ kesişiminde çalışıyorum.",
+    bio2: "Graf sinir ağlarını masa oyunlarında eğitmekten Osmanlı minyatür tablolarında diffusion modelleri ince ayarlamaya kadar — beklentilerin sınırlarını zorlayan sistemler inşa ediyorum.",
+    bio3: "Kod yazmadığımda blogum için yazı yazıyor, R2-D2 masaüstü robotumu yapıyor ya da bir sonraki hackathonu düşünüyorum.",
+    skills: 'Beceriler & Araçlar',
+    contact_label: '04 / İLETİŞİM',
+    contact_title: 'Birlikte çalışalım',
+    contact_desc: 'Staj, araştırma işbirliği ve ilgi çekici projeler için müsaitis. Her zaman ulaşabilirsiniz.',
+    mail_btn: 'Mesaj gönder',
+  },
+};
+const tx = t[lang];
+
+const skills = [
+  { cat: 'ML / DL', items: ['PyTorch', 'JAX', 'Scikit-learn', 'HuggingFace'] },
+  { cat: 'Data Engineering', items: ['Airflow', 'Spark', 'Polars', 'PostgreSQL', 'Elasticsearch'] },
+  { cat: 'NLP', items: ['Transformers', 'mT5', 'BERTScore', 'PARSEME'] },
+  { cat: 'Computer Vision', items: ['Diffusion Models', 'LoRA', 'OpenCV'] },
+  { cat: 'Infra & Tools', items: ['Docker', 'GitHub Actions', 'Grafana', 'Flask'] },
+];
+---
+
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="section-label mono">{tx.label}</div>
+    <h2 class="section-title display">{tx.title}</h2>
+
+    <div class="about-grid">
+      <div class="bio-col">
+        <p class="bio-text mono">{tx.bio1}</p>
+        <p class="bio-text mono">{tx.bio2}</p>
+        <p class="bio-text mono">{tx.bio3}</p>
+      </div>
+
+      <div class="skills-col">
+        <p class="skills-heading mono">{tx.skills}</p>
+        <div class="skills-list">
+          {skills.map(s => (
+            <div class="skill-group">
+              <span class="skill-cat mono">{s.cat}</span>
+              <div class="skill-items">
+                {s.items.map(item => (
+                  <span class="tag">{item}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-label mono">{tx.contact_label}</div>
+    <h2 class="section-title display">{tx.contact_title}</h2>
+    <p class="contact-desc mono">{tx.contact_desc}</p>
+
+    <div class="contact-links">
+      <a href="mailto:you@example.com" class="contact-btn mono">{tx.mail_btn} →</a>
+      <a href="https://github.com/yourusername" target="_blank" rel="noopener" class="contact-social mono">GitHub</a>
+      <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener" class="contact-social mono">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="mono" style="font-size:0.6rem; color:var(--muted-2);">© 2025 Burak</span>
+    <span class="mono" style="font-size:0.6rem; color:var(--border-2);">Built with Astro · Hosted on GitHub Pages</span>
+  </div>
+</footer>
+
+<style>
+.about-section {
+  padding: 100px 0;
+  border-top: 0.5px solid var(--border);
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--muted-2);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: var(--border);
+}
+.section-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 48px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.bio-col { display: flex; flex-direction: column; gap: 16px; }
+.bio-text {
+  font-size: 0.75rem;
+  color: var(--muted-3);
+  line-height: 1.8;
+}
+
+.skills-col { display: flex; flex-direction: column; gap: 20px; }
+.skills-heading {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  color: var(--muted-2);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.skills-list { display: flex; flex-direction: column; gap: 14px; }
+.skill-group { display: flex; flex-direction: column; gap: 6px; }
+.skill-cat {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+.skill-items { display: flex; flex-wrap: wrap; gap: 5px; }
+
+/* Contact */
+.contact-section {
+  padding: 100px 0;
+  border-top: 0.5px solid var(--border);
+}
+.contact-desc {
+  font-size: 0.75rem;
+  color: var(--muted-3);
+  line-height: 1.8;
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+.contact-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.contact-btn {
+  font-size: 0.8rem;
+  padding: 12px 28px;
+  background: var(--cyan);
+  color: var(--bg);
+  border-radius: 4px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: opacity 0.2s;
+}
+.contact-btn:hover { opacity: 0.85; }
+.contact-social {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--muted-3);
+  border: 0.5px solid var(--border-2);
+  padding: 10px 20px;
+  border-radius: 4px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.contact-social:hover { color: var(--cyan); border-color: var(--cyan); }
+
+/* Footer */
+.site-footer {
+  padding: 20px 0;
+  border-top: 0.5px solid var(--border);
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .about-section, .contact-section { padding: 60px 0; }
+  .container { padding: 0 24px; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .footer-inner { flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>

@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import '../../styles/global.css';
+
+const posts = await Astro.glob('../content/blog/*.md').catch(() => []);
+const sorted = posts
+  .map(f => ({ ...f.frontmatter, url: f.url }))
+  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+---
+
+<BaseLayout title="Blog — Burak">
+  <Navbar lang="en" />
+
+  <main class="blog-main">
+    <div class="container">
+      <div class="section-label mono">WRITING</div>
+      <h1 class="section-title display">Blog</h1>
+
+      {sorted.length === 0 ? (
+        <p class="empty mono">Posts coming soon.</p>
+      ) : (
+        <div class="posts-list">
+          {sorted.map(post => (
+            <a href={post.url} class="post-card">
+              <div class="post-meta mono">
+                <span class="post-date">{new Date(post.date).toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+                {post.category && <span class="post-cat tag">{post.category}</span>}
+              </div>
+              <h2 class="post-title display">{post.title}</h2>
+              {post.excerpt && <p class="post-excerpt mono">{post.excerpt}</p>}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+.blog-main {
+  padding-top: 100px;
+  min-height: 100vh;
+}
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 60px 40px;
+}
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--muted-2);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: var(--border);
+}
+.section-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 48px;
+}
+.empty {
+  font-size: 0.75rem;
+  color: var(--muted-3);
+}
+.posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.post-card {
+  display: block;
+  padding: 24px;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.post-card:hover {
+  border-color: var(--border-2);
+  background: var(--bg-hover);
+}
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.post-date {
+  font-size: 0.65rem;
+  color: var(--muted-2);
+  letter-spacing: 0.06em;
+}
+.post-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.post-excerpt {
+  font-size: 0.7rem;
+  color: var(--muted-3);
+  line-height: 1.7;
+}
+@media (max-width: 768px) {
+  .container { padding: 40px 24px; }
+}
+</style>

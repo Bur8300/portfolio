@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Projects from '../components/Projects.astro';
+import Hackathons from '../components/Hackathons.astro';
+import AboutContact from '../components/AboutContact.astro';
+import '../styles/global.css';
+
+// Load projects
+const projectFiles = await Astro.glob('../content/projects/*.md');
+const projects = projectFiles
+  .map(f => f.frontmatter)
+  .sort((a, b) => a.order - b.order);
+
+// Load hackathons
+const hackathonFiles = await Astro.glob('../content/hackathons/*.md');
+const hackathons = hackathonFiles
+  .map(f => f.frontmatter)
+  .sort((a, b) => a.order - b.order);
+---
+
+<BaseLayout title="Burak — AI & Data Engineer" lang="en">
+  <Navbar lang="en" />
+  <Hero lang="en" />
+  <Projects lang="en" projects={projects} />
+  <Hackathons lang="en" hackathons={hackathons} />
+  <AboutContact lang="en" />
+</BaseLayout>

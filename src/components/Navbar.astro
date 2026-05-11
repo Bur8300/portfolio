@@ -1,0 +1,159 @@
+---
+export interface Props {
+  lang?: 'en' | 'tr';
+}
+const { lang = 'en' } = Astro.props;
+
+const links = {
+  en: [
+    { label: 'work',    href: '#work' },
+    { label: 'hackathons', href: '#hackathons' },
+    { label: 'about',   href: '#about' },
+    { label: 'blog',    href: '/blog' },
+    { label: 'contact', href: '#contact' },
+  ],
+  tr: [
+    { label: 'projeler',   href: '#work' },
+    { label: 'hackathonlar', href: '#hackathons' },
+    { label: 'hakkımda',   href: '#about' },
+    { label: 'blog',       href: '/blog' },
+    { label: 'iletişim',  href: '#contact' },
+  ],
+};
+---
+
+<nav class="navbar">
+  <a href="/" class="logo">B<span>.</span>dev</a>
+
+  <div class="nav-links">
+    {links[lang].map(l => (
+      <a href={l.href} class="nav-link">{l.label}</a>
+    ))}
+  </div>
+
+  <div class="nav-right">
+    <a href={lang === 'en' ? '/tr' : '/'} class="lang-toggle">
+      <span class={lang === 'en' ? 'active' : ''}>EN</span>
+      <span class="sep">/</span>
+      <span class={lang === 'tr' ? 'active' : ''}>TR</span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  {links[lang].map(l => (
+    <a href={l.href} class="mobile-link">{l.label}</a>
+  ))}
+</div>
+
+<style>
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  background: rgba(6, 13, 15, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--border);
+  transition: background 0.3s;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+.logo span { color: var(--cyan); }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+.nav-link {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--muted-3);
+  transition: color 0.2s;
+  text-transform: lowercase;
+}
+.nav-link:hover { color: var(--cyan); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lang-toggle {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--muted-3);
+  border: 0.5px solid var(--border-2);
+  border-radius: 20px;
+  padding: 4px 12px;
+  display: flex;
+  gap: 4px;
+  transition: border-color 0.2s;
+}
+.lang-toggle:hover { border-color: var(--cyan-dim); }
+.lang-toggle .active { color: var(--cyan); }
+.lang-toggle .sep { color: var(--border-2); }
+
+.menu-btn {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.menu-btn span {
+  display: block;
+  width: 20px;
+  height: 1.5px;
+  background: var(--muted-3);
+  transition: all 0.3s;
+}
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 57px; left: 0; right: 0;
+  background: rgba(6,13,15,0.97);
+  border-bottom: 0.5px solid var(--border);
+  flex-direction: column;
+  padding: 24px 32px;
+  gap: 20px;
+  z-index: 99;
+}
+.mobile-link {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--muted-3);
+}
+.mobile-menu.open { display: flex; }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .menu-btn { display: flex; }
+}
+</style>
+
+<script>
+const btn = document.getElementById('menuBtn');
+const menu = document.getElementById('mobileMenu');
+btn?.addEventListener('click', () => menu?.classList.toggle('open'));
+</script>

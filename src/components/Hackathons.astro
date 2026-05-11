@@ -1,0 +1,194 @@
+---
+export interface Props {
+  lang?: 'en' | 'tr';
+  hackathons: any[];
+}
+const { lang = 'en', hackathons } = Astro.props;
+
+const t = {
+  en: { label: '02 / COMPETITIONS', title: 'Hackathons', place: 'Place' },
+  tr: { label: '02 / YARIŞMALAR', title: 'Hackathonlar', place: 'Derece' },
+};
+const tx = t[lang];
+---
+
+<section class="hackathons-section" id="hackathons">
+  <div class="container">
+    <div class="section-label mono">{tx.label}</div>
+    <h2 class="section-title display">{tx.title}</h2>
+
+    <div class="hackathons-list">
+      {hackathons.map((h, i) => (
+        <article class="hack-card" style={`animation-delay: ${i * 0.1}s`}>
+          <div class="hack-left">
+            <div class="hack-year mono">{h.year}</div>
+            {h.place && (
+              <div class="hack-place mono">
+                <span class="place-num">{h.place}</span>
+                <span class="place-label">{tx.place}</span>
+              </div>
+            )}
+          </div>
+
+          <div class="hack-divider"></div>
+
+          <div class="hack-body">
+            <div class="hack-organizer mono">{h.organizer}</div>
+            <h3 class="hack-title display">{h.name}</h3>
+            <p class="hack-desc mono">{h.description}</p>
+            <div class="hack-tags">
+              {h.tags?.map((tag: string) => (
+                <span class="tag">{tag}</span>
+              ))}
+            </div>
+          </div>
+
+          {h.place === 1 && <div class="hack-trophy">🏆</div>}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.hackathons-section {
+  padding: 100px 0;
+  border-top: 0.5px solid var(--border);
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--muted-2);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: var(--border);
+}
+.section-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 48px;
+}
+
+.hackathons-list { display: flex; flex-direction: column; gap: 2px; }
+
+.hack-card {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  background: var(--bg-card);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.3s, background 0.2s;
+  position: relative;
+  animation: fadeUp 0.5s ease both;
+}
+.hack-card:hover {
+  border-color: var(--border-2);
+  background: var(--bg-hover);
+}
+
+.hack-left {
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 100px;
+  border-right: 0.5px solid var(--border);
+}
+.hack-year {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--muted-2);
+}
+.hack-place {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.place-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--cyan);
+  line-height: 1;
+}
+.place-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+  color: var(--muted-2);
+  text-transform: uppercase;
+}
+
+.hack-divider {
+  width: 0.5px;
+  background: var(--border);
+}
+
+.hack-body {
+  padding: 24px 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hack-organizer {
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+.hack-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+.hack-desc {
+  font-size: 0.7rem;
+  color: var(--muted-3);
+  line-height: 1.7;
+  max-width: 600px;
+  margin-top: 4px;
+}
+.hack-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.hack-trophy {
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  padding: 24px;
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .hackathons-section { padding: 60px 0; }
+  .container { padding: 0 24px; }
+  .hack-trophy { display: none; }
+  .hack-left { min-width: 72px; padding: 16px; }
+  .hack-body { padding: 16px; }
+}
+</style>
